@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Neha ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #ff1e56;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* BIG HEARTS */
+.heart {
+  position: fixed;
+  color: red;
+  animation: float 7s linear infinite;
+  z-index: 1;
+}
+@keyframes float {
+  0% { transform: translateY(100vh) scale(1); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1.4); opacity: 0; }
+}
+
+/* TAP SCREEN */
+#tap {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  z-index: 10;
+}
+
+/* CONTENT */
+.container {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+}
+
+h1 { font-size: 32px; }
+h2 { font-size: 20px; font-weight: normal; }
+
+/* CENTER PHOTO */
+.memory {
+  width: 300px;
+  height: 390px;
+  margin: 30px auto;
+  position: relative;
+}
+
+.memory img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 22px;
+  box-shadow: 0 22px 40px rgba(0,0,0,0.45);
+  opacity: 0;
+  transform: scale(0.92);
+  transition: all 1.3s ease;
+}
+
+.memory img.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 3;
+}
+
+/* PROPOSAL */
+.proposal {
+  margin-top: 20px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* BUTTONS */
+.buttons {
+  margin-top: 15px;
+  position: relative;
+}
+
+button {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 30px;
+  font-size: 17px;
+  font-weight: bold;
+  margin: 8px;
+  cursor: pointer;
+}
+
+#yes {
+  background: white;
+  color: #ff1e56;
+}
+
+#no {
+  background: #ff6b81;
+  color: white;
+  position: absolute;
+}
+
+#result {
+  margin-top: 22px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* FIREWORKS */
+#fireworks{
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:5;
+}
+</style>
+</head>
+
+<body>
+
+<div id="tap" onclick="startLove()">Tap anywhere ❤️</div>
+
+<audio id="music" loop>
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>Happy Valentine’s Day ❤️</h1>
+  <h2>My Beautiful Neha 🌹</h2>
+
+  <div class="memory">
+    <img src="img/photo1.jpg" class="active">
+    <img src="img/photo2.jpg">
+    <img src="img/photo3.jpg">
+    <img src="img/photo4.jpg">
+  </div>
+
+  <div class="proposal">Will you be my Valentine? 💍</div>
+
+  <div class="buttons">
+    <button id="yes" onclick="sayYes()">Yes ❤️</button>
+    <button id="no">No 🙈</button>
+  </div>
+
+  <div id="result"></div>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+/* START */
+function startLove() {
+  document.getElementById("tap").style.display = "none";
+  document.getElementById("music").play();
+
+  for (let i = 0; i < 45; i++) {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (Math.random() * 35 + 35) + "px";
+    h.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(h);
+  }
+}
+
+/* SLIDER */
+let idx = 0;
+const photos = document.querySelectorAll(".memory img");
+setInterval(() => {
+  photos[idx].classList.remove("active");
+  idx = (idx + 1) % photos.length;
+  photos[idx].classList.add("active");
+}, 3000);
+
+/* NO BUTTON RUN */
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", runAway);
+noBtn.addEventListener("touchstart", runAway);
+
+function runAway(){
+  const x = Math.random()*200 - 100;
+  const y = Math.random()*200 - 100;
+  noBtn.style.transform = `translate(${x}px,${y}px)`;
+}
+
+/* FIREWORKS */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+function firework(){
+  for(let i=0;i<140;i++){
+    ctx.fillStyle = `hsl(${Math.random()*360},100%,60%)`;
+    ctx.beginPath();
+    ctx.arc(
+      canvas.width/2 + Math.random()*300 - 150,
+      canvas.height/2 + Math.random()*300 - 150,
+      4,0,Math.PI*2
+    );
+    ctx.fill();
+  }
+  setTimeout(()=>ctx.clearRect(0,0,canvas.width,canvas.height),1300);
+}
+
+/* YES */
+function sayYes(){
+  firework();
+  document.getElementById("result").innerHTML =
+  "Yayyy! 💖 I knew it 😍<br>I LOVE U SO MUCH MERI JAAN 😍🧿❤️";
+}
+</script>
+
+</body>
+</html>
